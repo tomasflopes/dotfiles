@@ -28,8 +28,12 @@ copy() { # copy SRC DST, skipping missing sources and identical files (symlinks)
   echo "   $1 -> $2"
 }
 
-latest_idea_dir() {
-  ls -td "$JB_ROOT"/IntelliJIdea* "$JB_ROOT"/IdeaIC* 2>/dev/null | head -1
+latest_idea_dir() { # newest IntelliJIdea*/IdeaIC* config dir by version
+  local d
+  for d in "$JB_ROOT"/IntelliJIdea* "$JB_ROOT"/IdeaIC*; do
+    [ -d "$d" ] && echo "$d"
+  done | sort | tail -1
+  return 0
 }
 
 plugin_id() { # print the <id> of an installed plugin (dir or jar), fallback to its name
@@ -70,7 +74,7 @@ intellij_pull() {
   for d in "${JB_DIRS[@]}"; do copy "$cfg/$d" "$REPO/intellij/$d"; done
   for f in "${JB_OPTIONS[@]}"; do copy "$cfg/options/$f" "$REPO/intellij/options/$f"; done
   if [ -d "$cfg/plugins" ]; then
-    for p in "$cfg"/plugins/*; do [ -e "$p" ] && plugin_id "$p"; done | sort -fu > "$REPO/intellij/plugins.txt"
+    for p in "$cfg"/plugins/*; do if [ -e "$p" ]; then plugin_id "$p"; fi; done | sort -fu > "$REPO/intellij/plugins.txt"
     echo "   $(wc -l < "$REPO/intellij/plugins.txt" | tr -d ' ') plugins -> intellij/plugins.txt"
   fi
   copy "$HOME/.ideavimrc" "$REPO/.ideavimrc"

@@ -1,0 +1,8 @@
+<application>
+  <component name="LafManager">
+    <laf themeId="intellij_github_dark_theme" />
+    <lafs-to-previous-schemes>
+      <laf-to-scheme laf="Islands Dark" scheme="_@user_GitHub Dark" />
+    </lafs-to-previous-schemes>
+  </component>
+</application>

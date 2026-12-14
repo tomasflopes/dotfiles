@@ -1,0 +1,4 @@
+com.intellij.debugger.collections.visualizer
+com.intellij.kubernetes
+Docker
+org.jetbrains.plugins.docker.gateway
