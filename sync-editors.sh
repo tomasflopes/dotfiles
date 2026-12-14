@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Sync VS Code + IntelliJ config between this repo and the live app folders (macOS).
+#
+#   ./sync-editors.sh          # pull: live config  -> repo (default)
+#   ./sync-editors.sh push     # push: repo -> live config (new machine; quit the IDEs first)
+#
+# Only an allowlist of files is copied, so things that can hold secrets or
+# machine-specific state (VS Code mcp.json, IntelliJ security/github/database/
+# other.xml, JDK tables, recent projects...) never reach the repo.
+
+set -eo pipefail
+MODE="${1:-pull}"
+REPO="$(cd "$(dirname "$0")" && pwd)"
+VSC_USER="$HOME/Library/Application Support/Code/User"
+JB_ROOT="$HOME/Library/Application Support/JetBrains"
+
+# IntelliJ: dirs copied whole, plus individual files from options/
+JB_DIRS=(keymaps codestyles colors templates fileTemplates)
+JB_OPTIONS=(editor.xml editor-font.xml ui.lnf.xml laf.xml colors.scheme.xml keymap.xml
+            code.style.schemes.xml vim_settings.xml ide.general.xml console-font.xml
+            terminal.xml editor.codeinsight.xml)
+
+copy() { # copy SRC DST, skipping missing sources and identical files (symlinks)
+  [ -e "$1" ] || return 0
+  [ -e "$2" ] && [ "$1" -ef "$2" ] && return 0
+  mkdir -p "$(dirname "$2")"
+  rm -rf "$2"; cp -R "$1" "$2"
+  echo "   $1 -> $2"
+}
+
+latest_idea_dir() {
+  ls -td "$JB_ROOT"/IntelliJIdea* "$JB_ROOT"/IdeaIC* 2>/dev/null | head -1
+}
+
+plugin_id() { # print the <id> of an installed plugin (dir or jar), fallback to its name
+  local p="$1" jar id=""
+  for jar in "$p"/lib/*.jar "$p"; do
+    [ -f "$jar" ] || continue
+    id="$(unzip -p "$jar" META-INF/plugin.xml 2>/dev/null | sed -n 's:.*<id>\(.*\)</id>.*:\1:p' | head -1)"
+    [ -n "$id" ] && break
+  done
+  echo "${id:-$(basename "$p" .jar)}"
+}
+
+vscode_pull() {
+  echo "==> VS Code (pull)"
+  copy "$VSC_USER/settings.json"    "$REPO/vscode/settings.json"
+  copy "$VSC_USER/keybindings.json" "$REPO/vscode/keybindings.json"
+  copy "$VSC_USER/snippets"         "$REPO/vscode/snippets"
+  if command -v code >/dev/null; then
+    code --list-extensions | sort -f > "$REPO/vscode/extensions.txt"
+    echo "   $(wc -l < "$REPO/vscode/extensions.txt" | tr -d ' ') extensions -> vscode/extensions.txt"
+  else
+    echo "   'code' not on PATH, extensions skipped (VS Code: Cmd+Shift+P > Shell Command: Install 'code' command in PATH)"
+  fi
+}
+
+vscode_push() {
+  echo "==> VS Code (push)"
+  copy "$REPO/vscode/settings.json"    "$VSC_USER/settings.json"
+  copy "$REPO/vscode/keybindings.json" "$VSC_USER/keybindings.json"
+  copy "$REPO/vscode/snippets"         "$VSC_USER/snippets"
+  "$REPO/vscode/install-extensions.sh"
+}
+
+intellij_pull() {
+  local cfg; cfg="$(latest_idea_dir)"
+  [ -n "$cfg" ] || { echo "==> IntelliJ: no config dir in $JB_ROOT, skipped"; return; }
+  echo "==> IntelliJ (pull from $(basename "$cfg"))"
+  for d in "${JB_DIRS[@]}"; do copy "$cfg/$d" "$REPO/intellij/$d"; done
+  for f in "${JB_OPTIONS[@]}"; do copy "$cfg/options/$f" "$REPO/intellij/options/$f"; done
+  if [ -d "$cfg/plugins" ]; then
+    for p in "$cfg"/plugins/*; do [ -e "$p" ] && plugin_id "$p"; done | sort -fu > "$REPO/intellij/plugins.txt"
+    echo "   $(wc -l < "$REPO/intellij/plugins.txt" | tr -d ' ') plugins -> intellij/plugins.txt"
+  fi
+  copy "$HOME/.ideavimrc" "$REPO/.ideavimrc"
+}
+
+intellij_push() {
+  local cfg; cfg="$(latest_idea_dir)"
+  [ -n "$cfg" ] || { echo "==> IntelliJ: open IntelliJ once so it creates its config dir, then re-run"; return; }
+  echo "==> IntelliJ (push to $(basename "$cfg"))"
+  for d in "${JB_DIRS[@]}"; do copy "$REPO/intellij/$d" "$cfg/$d"; done
+  for f in "${JB_OPTIONS[@]}"; do copy "$REPO/intellij/options/$f" "$cfg/options/$f"; done
+  copy "$REPO/.ideavimrc" "$HOME/.ideavimrc"
+  "$REPO/intellij/install-plugins.sh"
+}
+
+case "$MODE" in
+  pull) vscode_pull; intellij_pull
+        echo; echo "Review with: git -C \"$REPO\" diff --stat" ;;
+  push) vscode_push; intellij_push ;;
+  *)    echo "usage: $0 [pull|push]"; exit 1 ;;
+esac

@@ -1,27 +1,19 @@
-code --install-extension GitHub.copilot &&
-code --install-extension Prisma.prisma &&
-code --install-extension vscodevim.vim &&
-code --install-extension esbenp.prettier-vscode &&
-code --install-extension WakaTime.vscode-wakatime &&
-code --install-extension kamikillerto.vscode-colorize &&
-code --install-extension streetsidesoftware.code-spell-checker &&
-code --install-extension bradlc.vscode-tailwindcss &&
-code --install-extension formulahendry.auto-rename-tag &&
-code --install-extension mechatroner.rainbow-csv &&
-code --install-extension aaron-bond.better-comments &&
-code --install-extension dbaeumer.vscode-eslint &&
-code --install-extension stylelint.vscode-stylelint &&
-code --install-extension miguelsolorio.symbols &&
-code --install-extension usernamehw.errorlens &&
-code --install-extension drcika.apc-extension &&
-code --install-extension ritwickdey.LiveServer &&
-code --install-extension formulahendry.auto-close-tag &&
-code --install-extension kaiwood.center-editor-window &&
-code --install-extension streetsidesoftware.code-spell-checker-portuguese &&
-code --install-extension mikestead.dotenv &&
-code --install-extension shd101wyy.markdown-preview-enhanced &&
-code --install-extension DavidAnson.vscode-markdownlint &&
-code --install-extension pyxel.min-darkest &&
-code --install-extension tobias-z.vscode-harpoon &&
-code --install-extension tomoki1207.pdf &&
-code --nstall-extension kjhx.vscode-lifeline
+#!/usr/bin/env bash
+# Install every extension listed in extensions.txt (one id per line, # comments ok).
+# Skips ones already installed and keeps going if one fails.
+cd "$(dirname "$0")" || exit 1
+command -v code >/dev/null || { echo "'code' not on PATH (VS Code: Cmd+Shift+P > Shell Command: Install 'code' command in PATH)"; exit 1; }
+
+installed="$(code --list-extensions | tr '[:upper:]' '[:lower:]')"
+failed=()
+while IFS= read -r line || [ -n "$line" ]; do
+  ext="$(echo "${line%%#*}" | xargs)"
+  [ -z "$ext" ] && continue
+  if grep -qxF "$(echo "$ext" | tr '[:upper:]' '[:lower:]')" <<<"$installed"; then
+    echo "ok       $ext"
+  else
+    code --install-extension "$ext" </dev/null >/dev/null && echo "added    $ext" || { echo "FAILED   $ext"; failed+=("$ext"); }
+  fi
+done < extensions.txt
+
+[ ${#failed[@]} -eq 0 ] || { echo; echo "Failed: ${failed[*]}"; exit 1; }

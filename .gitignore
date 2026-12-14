@@ -1,0 +1,17 @@
+# Never commit secrets / machine-local state
+.env
+.env.*
+*.local
+*.secret*
+*.pem
+*.key
+vscode/mcp.json
+vscode/globalStorage/
+intellij/options/security.xml
+intellij/options/github*.xml
+intellij/options/*credential*
+intellij/options/other.xml
+intellij/options/jdk.table.xml
+intellij/options/recentProjects.xml
+intellij/options/*dataSource*
+.DS_Store

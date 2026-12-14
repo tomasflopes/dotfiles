@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Block commits that look like they contain secrets.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Bypass (if you're sure): git commit --no-verify
+
+if command -v gitleaks >/dev/null; then
+  if gitleaks git --help >/dev/null 2>&1; then
+    gitleaks git --pre-commit --staged --redact --no-banner || exit 1
+  else
+    gitleaks protect --staged --redact --no-banner || exit 1
+  fi
+  exit 0
+fi
+
+# Fallback if gitleaks isn't installed: regex check on added lines
+pattern='(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|("(api[_-]?key|token|secret|password)"\s*:\s*"[^"$]{8,}"))'
+hits="$(git diff --cached -U0 --no-color | grep -E '^\+[^+]' | grep -inE "$pattern")"
+if [ -n "$hits" ]; then
+  echo "pre-commit: possible secret in staged changes:"
+  echo "$hits" | cut -c1-160
+  echo "Fix it, or commit with --no-verify if it's a false positive. (brew install gitleaks for a better check)"
+  exit 1
+fi
