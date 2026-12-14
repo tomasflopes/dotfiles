@@ -10,7 +10,7 @@ return {
         keymap = {
           jump_prev = "[[",
           jump_next = "]]",
-          accept = "<CR>",
+          accept = "<M-m>",
           refresh = "gr",
           open = "<M-CR>"
         },
@@ -24,7 +24,7 @@ return {
         auto_trigger = true,
         debounce = 25,
         keymap = {
-          accept = "<M-m>",
+          accept = "<A-m>",
           accept_word = false,
           accept_line = false,
           next = "<M-]>",

@@ -192,6 +192,7 @@ nnoremap <A-h> :tabprevious<CR>
 nnoremap <A-l> :tabnext<CR>
 
 nnoremap <c-z> :action ToggleDistractionFreeMode<CR>
+nnoremap <c-s> :action TogglePresentationMode<CR>
 
 " Harpoon
 nmap <A-e> <action>(HarpoonerToggleQuickMenu)

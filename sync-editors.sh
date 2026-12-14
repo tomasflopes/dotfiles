@@ -16,7 +16,7 @@ JB_ROOT="$HOME/Library/Application Support/JetBrains"
 
 # IntelliJ: dirs copied whole, plus individual files from options/
 JB_DIRS=(keymaps codestyles colors templates fileTemplates)
-JB_OPTIONS=(editor.xml editor-font.xml ui.lnf.xml laf.xml colors.scheme.xml keymap.xml
+JB_OPTIONS=(editor.xml editor-font.xml ui.lnf.xml laf.xml colors.scheme.xml
             code.style.schemes.xml vim_settings.xml ide.general.xml console-font.xml
             terminal.xml editor.codeinsight.xml)
 
@@ -34,6 +34,14 @@ latest_idea_dir() { # newest IntelliJIdea*/IdeaIC* config dir by version
     [ -d "$d" ] && echo "$d"
   done | sort | tail -1
   return 0
+}
+
+keymap_live() { # active-keymap file: options/mac/ on macOS, options/ elsewhere/older
+  if [ -e "$1/options/mac/keymap.xml" ] || [ -d "$1/options/mac" ]; then
+    echo "$1/options/mac/keymap.xml"
+  else
+    echo "$1/options/keymap.xml"
+  fi
 }
 
 plugin_id() { # print the <id> of an installed plugin (dir or jar), fallback to its name
@@ -73,6 +81,7 @@ intellij_pull() {
   echo "==> IntelliJ (pull from $(basename "$cfg"))"
   for d in "${JB_DIRS[@]}"; do copy "$cfg/$d" "$REPO/intellij/$d"; done
   for f in "${JB_OPTIONS[@]}"; do copy "$cfg/options/$f" "$REPO/intellij/options/$f"; done
+  copy "$(keymap_live "$cfg")" "$REPO/intellij/options/keymap.xml"
   if [ -d "$cfg/plugins" ]; then
     for p in "$cfg"/plugins/*; do if [ -e "$p" ]; then plugin_id "$p"; fi; done | sort -fu > "$REPO/intellij/plugins.txt"
     echo "   $(wc -l < "$REPO/intellij/plugins.txt" | tr -d ' ') plugins -> intellij/plugins.txt"
@@ -86,6 +95,7 @@ intellij_push() {
   echo "==> IntelliJ (push to $(basename "$cfg"))"
   for d in "${JB_DIRS[@]}"; do copy "$REPO/intellij/$d" "$cfg/$d"; done
   for f in "${JB_OPTIONS[@]}"; do copy "$REPO/intellij/options/$f" "$cfg/options/$f"; done
+  copy "$REPO/intellij/options/keymap.xml" "$(keymap_live "$cfg")"
   copy "$REPO/.ideavimrc" "$HOME/.ideavimrc"
   "$REPO/intellij/install-plugins.sh"
 }
