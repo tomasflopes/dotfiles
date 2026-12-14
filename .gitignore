@@ -15,3 +15,5 @@ intellij/options/jdk.table.xml
 intellij/options/recentProjects.xml
 intellij/options/*dataSource*
 .DS_Store
+.zshrc.secrets
+*secrets*

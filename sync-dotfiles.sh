@@ -29,6 +29,9 @@ grab() {
 pull() {
   echo "==> zsh / Ghostty / nvim (pull)"
   grab "$HOME/.zshrc" "$REPO/.zshrc"
+  if grep -qiE '^[[:space:]]*export[[:space:]]+[A-Za-z_]*(cookie|token|secret|passw(or)?d|api_?key|session)[A-Za-z_]*=["'"'"']?[^"'"'"'$[:space:]]{8,}' "$REPO/.zshrc"; then
+    echo "   WARNING: ~/.zshrc has a secret in it. Move it to ~/.zshrc.secrets before committing."
+  fi
   if [ -d "$GHOSTTY_XDG" ]; then
     grab "$GHOSTTY_XDG" "$REPO/ghostty" --delete
   else

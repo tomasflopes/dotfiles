@@ -2,22 +2,36 @@
 # Block commits that look like they contain secrets.
 # Enable once per clone:  git config core.hooksPath .githooks
 # Bypass (if you're sure): git commit --no-verify
+#
+# Runs BOTH checks: gitleaks (if installed) and the regex below. gitleaks alone
+# misses things like `export AOC_COOKIE='...'` in shell files.
+
+fail=0
 
 if command -v gitleaks >/dev/null; then
   if gitleaks git --help >/dev/null 2>&1; then
-    gitleaks git --pre-commit --staged --redact --no-banner || exit 1
+    gitleaks git --pre-commit --staged --redact --no-banner || fail=1
   else
-    gitleaks protect --staged --redact --no-banner || exit 1
+    gitleaks protect --staged --redact --no-banner || fail=1
   fi
-  exit 0
 fi
 
-# Fallback if gitleaks isn't installed: regex check on added lines
-pattern='(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|("(api[_-]?key|token|secret|password)"\s*:\s*"[^"$]{8,}"))'
-hits="$(git diff --cached -U0 --no-color | grep -E '^\+[^+]' | grep -inE "$pattern")"
+# Known token formats
+known='ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+# JSON-style  "token": "value"
+json='"[A-Za-z_.-]*(api[_-]?key|token|secret|password|cookie|session)[A-Za-z_.-]*"[[:space:]]*:[[:space:]]*"[^"$]{8,}"'
+# Shell/env-style secrets: `export SOME_TOKEN=value` (quoted or not), or `some_token = "value"` (quoted).
+# Values starting with $ are references, not secrets, so they pass.
+name='[A-Za-z_]*(cookie|token|secret|passw(or)?d|api[_-]?key|session|auth)[A-Za-z_]*'
+shell="(export[[:space:]]+${name}[[:space:]]*=[[:space:]]*[\"']?[^\"'[:space:]\$]{8,})|((^\+|[[:space:];(])${name}[[:space:]]*=[[:space:]]*[\"'][^\"'\$]{8,})"
+
+hits="$(git diff --cached -U0 --no-color | grep -E '^\+[^+]' | grep -inE "($known)|($json)|($shell)")"
 if [ -n "$hits" ]; then
   echo "pre-commit: possible secret in staged changes:"
-  echo "$hits" | cut -c1-160
-  echo "Fix it, or commit with --no-verify if it's a false positive. (brew install gitleaks for a better check)"
-  exit 1
+  # show the line with values masked
+  echo "$hits" | sed -E 's/(=[[:space:]]*["'"'"']?|:[[:space:]]*")[^"'"'"'[:space:]]{4}[^"'"'"'[:space:]]*/\1****/g' | cut -c1-160
+  echo "Move secrets to ~/.zshrc.secrets (ignored), or commit with --no-verify if it's a false positive."
+  fail=1
 fi
+
+exit $fail
