@@ -19,7 +19,6 @@ alias "z"="tar -zcvf"
 alias "unz"="tar -xvg"
 alias "cow"="clear && fortune -s | cowsay -pn"
 alias "status"="docker run --rm -it -v $(pwd):/git arzzen/git-quick-stats"
-alias "docs"="cd ~/docs"
 alias "dot"="cd ~/dotfiles"
 alias "src"="source ~/.zshrc"
 alias "dcu"="docker compose up -d"
@@ -30,6 +29,8 @@ alias "drmav"='docker volume rm $(docker volume ls -q)'
 alias "dsls"="docker service ls"
 alias "dsrm"="docker service rm"
 alias "dcu"="docker compose up -d"
+alias "jmeter"="/Users/lopest/faculdade/mes/11/qsoft/apache-jmeter-5.6.3/bin/jmeter"
+alias "ecd"="python-ecd"
 
 alias "c"="clear"
 
@@ -113,6 +114,7 @@ plugins=(
   zsh-completions
   fzf-zsh-plugin
   fzf-tab
+  vscode
   zsh-history-substring-search
   fast-syntax-highlighting
   zsh-autosuggestions
@@ -144,7 +146,7 @@ export EDITOR=/opt/homebrew/bin/nvim
 # fi
 
 # Open with tmux
-[ -z "$TMUX"  ] && { tmux attach || exec tmux new-session && exit;}
+alias "t"='[ -z "$TMUX"  ] && { tmux attach || exec tmux new-session && exit;}'
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
 
@@ -194,7 +196,7 @@ alias aos="python3 solution.py < in.txt"
 alias aot="echo -ne '\\e[0;34m'; python3 solution.py < test.txt; echo -ne '\\e[0m'"
 alias aoc="aot; echo; aos"
 
-export AOC_COOKIE=
+export AOC_COOKIE=''
 
 function aol () {
   if [ $1 ]
@@ -209,6 +211,63 @@ gla() {
   for f in */; do; cd $f; git checkout $(git remote show origin | grep 'HEAD branch' | cut -d' ' -f5); git pull; cd ..; done
 }
 
+# park: move a directory to the server and remove the local copy
+park() {
+    local project="$1"
+
+    if [[ -z "$project" ]]; then
+        echo "Usage: park <directory>"
+        return 1
+    fi
+
+    if [[ ! -d "$PWD/$project" ]]; then
+        echo "Directory not found: $PWD/$project"
+        return 1
+    fi
+
+    rsync -av --progress \
+        --exclude='node_modules/' \
+        "$PWD/$project/" \
+        "mini:projects/$project/" || return 1
+
+    rm -rf -- "$PWD/$project"
+
+    echo "Parked $project on Mac mini (node_modules skipped)."
+}
+
+# unpark: bring a directory back to the current directory
+unpark() {
+    local project="$1"
+
+    if [[ -z "$project" ]]; then
+        echo "Usage: unpark <directory>"
+        return 1
+    fi
+
+    if [[ -e "$PWD/$project" ]]; then
+        echo "Destination already exists: $PWD/$project"
+        return 1
+    fi
+
+    mkdir -p "$PWD/$project"
+
+    rsync -av --progress \
+        --exclude='node_modules/' \
+        "mini:projects/$project/" \
+        "$PWD/$project/" || return 1
+
+    echo "Restored $project locally. Run your package manager's install to get node_modules back."
+}
+
+_unpark() {
+    local -a projects
+
+    projects=("${(@f)$(ssh mini 'ls -1 ~/projects 2>/dev/null')}")
+
+    _describe 'parked projects' projects
+}
+
+compdef _unpark unpark
 
 # Load a few important annexes, without Turbo
 # (this is currently required for annexes)
@@ -228,3 +287,11 @@ case ":$PATH:" in
 esac
 # pnpm end
 export PATH="$HOME/.local/bin:$PATH"
+export PATH=$PATH:/Applications/IntelliJ\ IDEA.app/Contents/MacOS
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator"
