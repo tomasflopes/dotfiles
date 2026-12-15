@@ -4,11 +4,10 @@ return {
     'nvim-lua/plenary.nvim',
   },
   config = function()
-    require("harpoon").setup({
+    require('harpoon').setup {
       menu = {
-        width = 80
-      }
-    })
-  end
-
+        width = 80,
+      },
+    }
+  end,
 }

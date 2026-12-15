@@ -13,8 +13,9 @@
   },
   {
     // Live slide preview in its own window; reloads on save. Needs Node + Chrome/Edge/Firefox.
+    // The rendered HTML goes to ~/.cache/marp-preview, never next to your .md
     "label": "Marp: preview",
-    "command": "npx --yes @marp-team/marp-cli --preview --watch \"$ZED_FILE\"",
+    "command": "mkdir -p \"$HOME/.cache/marp-preview\" && npx --yes @marp-team/marp-cli --preview --watch -o \"$HOME/.cache/marp-preview/$ZED_STEM.html\" \"$ZED_FILE\"",
     "reveal": "no_focus",
     "hide": "never",
     "allow_concurrent_runs": false

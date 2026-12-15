@@ -1,7 +1,8 @@
 return {
   'akinsho/toggleterm.nvim',
-  version = "*",
+  version = '*',
   opts = {
-    open_mapping = [[<C-i>]],
+    -- Not <C-i>: terminals can send the same code for <C-i> and <Tab>, and it is Vim's "jump forward"
+    open_mapping = [[<C-\>]],
   },
 }

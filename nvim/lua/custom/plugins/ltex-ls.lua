@@ -1,5 +1,6 @@
 return {
   'vigoux/ltex-ls.nvim',
+  enabled = false, -- never ran: lazy.nvim has no `setup` key (it would have to be `opts`)
   setup = {
     use_spellfile = false,
     filetypes = { 'latex', 'tex', 'bib', 'markdown', 'gitcommit', 'text' },

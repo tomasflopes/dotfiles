@@ -19,6 +19,7 @@
       ", r n": "editor::Rename",
       ", s g": "pane::DeploySearch", // find in files
       ", f": "file_finder::Toggle",
+      ", m p": ["task::Spawn", { "task_name": "Marp: preview" }],
       ", w": "workspace::Save",
       ", W": "workspace::SaveAll",
       ", q q": "pane::CloseActiveItem",

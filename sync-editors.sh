@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync Zed + IntelliJ config between this repo and the live app folders (macOS).
+# Sync nvim + Zed + IntelliJ config between this repo and the live app folders (macOS).
 # VS Code was uninstalled (Dec 2026): vscode/ is kept as an archive and is no longer synced.
 #
 #   ./sync-editors.sh          # pull: live config  -> repo (default)
@@ -15,6 +15,7 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 VSC_USER="$HOME/Library/Application Support/Code/User"
 JB_ROOT="$HOME/Library/Application Support/JetBrains"
 ZED_CFG="$HOME/.config/zed"   # Zed uses ~/.config/zed on macOS too
+NVIM_CFG="$HOME/.config/nvim"
 
 # IntelliJ: dirs copied whole, plus individual files from options/
 JB_DIRS=(keymaps codestyles colors templates fileTemplates)
@@ -77,6 +78,22 @@ vscode_push() {
   "$REPO/vscode/install-extensions.sh"
 }
 
+nvim_pull() {
+  echo "==> nvim (pull)"
+  [ -d "$NVIM_CFG" ] || { echo "   skip $NVIM_CFG (not found)"; return 0; }
+  # plugins live in ~/.local/share/nvim and are re-downloaded from lazy-lock.json
+  rsync -a --delete --exclude='.git/' --exclude='.DS_Store' "$NVIM_CFG/" "$REPO/nvim/"
+  echo "   $NVIM_CFG -> $REPO/nvim"
+}
+
+nvim_push() {
+  echo "==> nvim (push)"
+  mkdir -p "$NVIM_CFG"
+  # never --delete on push: don't wipe local-only files
+  rsync -a --exclude='.git/' --exclude='.DS_Store' "$REPO/nvim/" "$NVIM_CFG/"
+  echo "   $REPO/nvim -> $NVIM_CFG"
+}
+
 zed_pull() {
   echo "==> Zed (pull)"
   # settings.json can hold API keys (language_models); check git diff before committing.
@@ -125,8 +142,8 @@ intellij_push() {
 }
 
 case "$MODE" in
-  pull) zed_pull; intellij_pull
+  pull) nvim_pull; zed_pull; intellij_pull
         echo; echo "Review with: git -C \"$REPO\" diff --stat" ;;
-  push) zed_push; intellij_push ;;
+  push) nvim_push; zed_push; intellij_push ;;
   *)    echo "usage: $0 [pull|push]"; exit 1 ;;
 esac
