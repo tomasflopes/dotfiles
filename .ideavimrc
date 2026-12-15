@@ -10,6 +10,18 @@ let g:highlightedyank_highlight_color = "rgba(230, 130, 0, 100)"
 Plug 'tpope/vim-commentary'
 Plug 'preservim/nerdtree'
 Plug 'terryma/vim-multiple-cursors'
+Plug 'tpope/vim-surround'
+Plug 'vim-scripts/argtextobj.vim'
+
+" Function text objects: am / im, plus af / if to match nvim and Zed
+set functextobj
+omap af am
+xmap af am
+omap if im
+xmap if im
+
+" Vim keys outside the editor: file tree, popups, dialogs, tool windows
+set VimEverywhere
 
 set which-key
 let g:WhichKey_FontSize = 11
@@ -184,8 +196,42 @@ nnoremap <leader>ic :action IntroduceConstant <CR>
 nnoremap <leader>fc :action ReformatCode<CR>
 
 map <C-p> <Action>(GotoFile)
-map <C-k> <Action>(MoveLineUp)
-map <C-j> <Action>(MoveLineDown)
+" Move between splits and tool windows, same as nvim and Zed
+" (moving lines is Alt-j / Alt-k, set in the IntelliJ keymap)
+sethandler <C-h> n:vim
+sethandler <C-j> n:vim
+sethandler <C-k> n:vim
+sethandler <C-l> n:vim
+nmap <C-h> <C-w>h
+nmap <C-j> <C-w>j
+nmap <C-k> <C-w>k
+nmap <C-l> <C-w>l
+
+" Terminal
+sethandler <C-\> n:vim
+nmap <C-\> <Action>(ActivateTerminalToolWindow)
+
+" Errors
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)
+
+" Git changes
+nmap ]c <Action>(VcsShowNextChangeMarker)
+nmap [c <Action>(VcsShowPrevChangeMarker)
+nmap <leader>hp <Action>(VcsShowCurrentChangeMarker)
+nmap <leader>hr <Action>(Vcs.RollbackChangedLines)
+nmap <leader>hb <Action>(Annotate)
+
+" Navigation
+nmap <leader>ds <Action>(FileStructurePopup)
+nmap <leader><Space> <Action>(RecentFiles)
+nmap gs <Action>(GotoSuperMethod)
+
+" Generate, test, debug
+nmap <leader>ge <Action>(Generate)
+nmap <leader>tt <Action>(RunClass)
+nmap <leader>td <Action>(DebugClass)
+nmap <leader>b <Action>(ToggleLineBreakpoint)
 
 " tab management
 nnoremap <A-h> :tabprevious<CR>
@@ -204,8 +250,6 @@ nmap <A-3> <action>(HarpoonerOpenFile2)
 nmap <A-4> <action>(HarpoonerOpenFile3)
 
 nmap <leader>rt <Action>(RerunTests)
-
-namp <Esc> :noh<CR>
 
 "map<C-n> <Action>(SelectNextOccurrence)
 "map<C-u> <Action>(UnselectNextOccurrence)

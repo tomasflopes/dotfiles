@@ -18,7 +18,21 @@
       ", r m": "editor::ToggleCodeActions", // no separate "refactor" menu in Zed
       ", r n": "editor::Rename",
       ", s g": "pane::DeploySearch", // find in files
-      ", f": "file_finder::Toggle",
+      "ctrl-p": "file_finder::Toggle", // same as nvim and IntelliJ
+      ", f c": "editor::Format",
+      "g i": "editor::GoToImplementation", // hides vim's "insert where you last left insert mode"
+      "g r": "editor::FindAllReferences",
+      // Zed's own g r + letter keys would make "g r" wait a second
+      "g r r": null,
+      "g r n": null,
+      "g r a": null,
+      "g r i": null,
+      "g r t": null,
+      // move between panes
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
       ", m p": ["task::Spawn", { "task_name": "Marp: preview" }],
       ", w": "workspace::Save",
       ", W": "workspace::SaveAll",
@@ -39,6 +53,7 @@
   {
     "context": "vim_mode == visual && !menu",
     "bindings": {
+      "shift-s": "vim::PushAddSurrounds", // S" surrounds the selection, same as nvim and IntelliJ
       ", r m": "editor::ToggleCodeActions"
     }
   },
@@ -70,8 +85,7 @@
       "alt-delete": "editor::DeleteToNextSubwordEnd",
       "shift-alt-left": "editor::SelectToPreviousSubwordStart",
       "shift-alt-right": "editor::SelectToNextSubwordEnd",
-      "ctrl-n": ["editor::SelectNext", { "replace_newest": false }], // was ctrl+d
-      "ctrl-j": "go_to_line::Toggle"
+      "ctrl-n": ["editor::SelectNext", { "replace_newest": false }] // was ctrl+d
     }
   },
   {
@@ -109,7 +123,7 @@
       "ctrl-;": "terminal_panel::Toggle",
       "ctrl-escape": "workspace::ToggleLeftDock", // toggle sidebar
       "ctrl-'": "workspace::ActivatePaneLeft",
-      "ctrl-\\": "workspace::ActivatePaneRight",
+      "ctrl-\\": "terminal_panel::Toggle", // same as nvim and IntelliJ
       "ctrl-alt-h": ["workspace::MoveItemToPaneInDirection", { "direction": "left" }],
       "ctrl-alt-l": ["workspace::MoveItemToPaneInDirection", { "direction": "right" }],
       "ctrl-alt-k": ["workspace::MoveItemToPaneInDirection", { "direction": "up" }],
@@ -140,6 +154,7 @@
     "context": "ProjectPanel && not_editing",
     "bindings": {
       // only while the project panel is focused and you're not typing a name
+      "ctrl-l": "workspace::ActivatePaneRight", // back to the editor
       "a": "project_panel::NewFile",
       "shift-a": "project_panel::NewDirectory",
       "x": "project_panel::Cut",

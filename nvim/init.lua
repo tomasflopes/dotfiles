@@ -495,10 +495,28 @@ require('lazy').setup({
 
       -- Add/delete/replace surroundings (brackets, quotes, etc.)
       --
-      -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
-      -- - sd'   - [S]urround [D]elete [']quotes
-      -- - sr)'  - [S]urround [R]eplace [)] [']
-      require('mini.surround').setup()
+      --  Same keys as vim-surround, IdeaVim and Zed (see `:help MiniSurround-vim-surround-config`)
+      -- - ysiw) - add ) around the inner word
+      -- - yss)  - add ) around the whole line
+      -- - ds'   - delete quotes
+      -- - cs)'  - change ) to '
+      -- - S)    - add ) around the visual selection
+      require('mini.surround').setup {
+        mappings = {
+          add = 'ys',
+          delete = 'ds',
+          find = '',
+          find_left = '',
+          highlight = '',
+          replace = 'cs',
+          suffix_last = '',
+          suffix_next = '',
+        },
+        search_method = 'cover_or_next',
+      }
+      vim.keymap.del('x', 'ys')
+      vim.keymap.set('x', 'S', [[:<C-u>lua MiniSurround.add('visual')<CR>]], { silent = true, desc = 'Add surrounding' })
+      vim.keymap.set('n', 'yss', 'ys_', { remap = true, desc = 'Add surrounding to line' })
 
       -- ... and there is more!
       --  Check out: https://github.com/echasnovski/mini.nvim

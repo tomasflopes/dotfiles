@@ -51,7 +51,7 @@ plugin_id() { # print the <id> of an installed plugin (dir or jar), fallback to 
   local p="$1" jar id=""
   for jar in "$p"/lib/*.jar "$p"; do
     [ -f "$jar" ] || continue
-    id="$(unzip -p "$jar" META-INF/plugin.xml 2>/dev/null | sed -n 's:.*<id>\(.*\)</id>.*:\1:p' | head -1)"
+    id="$(unzip -p "$jar" META-INF/plugin.xml 2>/dev/null | sed -n 's:.*<id>\(.*\)</id>.*:\1:p' | head -1 || true)"   # most jars have no plugin.xml: not an error
     [ -n "$id" ] && break
   done
   echo "${id:-$(basename "$p" .jar)}"
