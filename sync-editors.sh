@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync VS Code + IntelliJ config between this repo and the live app folders (macOS).
+# Sync VS Code + Zed + IntelliJ config between this repo and the live app folders (macOS).
 #
 #   ./sync-editors.sh          # pull: live config  -> repo (default)
 #   ./sync-editors.sh push     # push: repo -> live config (new machine; quit the IDEs first)
@@ -13,6 +13,7 @@ MODE="${1:-pull}"
 REPO="$(cd "$(dirname "$0")" && pwd)"
 VSC_USER="$HOME/Library/Application Support/Code/User"
 JB_ROOT="$HOME/Library/Application Support/JetBrains"
+ZED_CFG="$HOME/.config/zed"   # Zed uses ~/.config/zed on macOS too
 
 # IntelliJ: dirs copied whole, plus individual files from options/
 JB_DIRS=(keymaps codestyles colors templates fileTemplates)
@@ -75,6 +76,28 @@ vscode_push() {
   "$REPO/vscode/install-extensions.sh"
 }
 
+zed_pull() {
+  echo "==> Zed (pull)"
+  # settings.json can hold API keys (language_models); check git diff before committing.
+  # Don't pull while presentation mode is on, or the 150% font sizes get saved.
+  copy "$ZED_CFG/settings.json" "$REPO/zed/settings.json"
+  copy "$ZED_CFG/keymap.json"   "$REPO/zed/keymap.json"
+  copy "$ZED_CFG/snippets"      "$REPO/zed/snippets"
+  copy "$ZED_CFG/tasks.json"    "$REPO/zed/tasks.json"
+  copy "$ZED_CFG/presentation-toggle.sh" "$REPO/zed/presentation-toggle.sh"
+  copy "$ZED_CFG/harpoon.sh" "$REPO/zed/harpoon.sh"
+}
+
+zed_push() {
+  echo "==> Zed (push)"   # extensions install themselves via auto_install_extensions
+  copy "$REPO/zed/settings.json" "$ZED_CFG/settings.json"
+  copy "$REPO/zed/keymap.json"   "$ZED_CFG/keymap.json"
+  copy "$REPO/zed/snippets"      "$ZED_CFG/snippets"
+  copy "$REPO/zed/tasks.json"    "$ZED_CFG/tasks.json"
+  copy "$REPO/zed/presentation-toggle.sh" "$ZED_CFG/presentation-toggle.sh"
+  copy "$REPO/zed/harpoon.sh" "$ZED_CFG/harpoon.sh"
+}
+
 intellij_pull() {
   local cfg; cfg="$(latest_idea_dir)"
   [ -n "$cfg" ] || { echo "==> IntelliJ: no config dir in $JB_ROOT, skipped"; return; }
@@ -101,8 +124,8 @@ intellij_push() {
 }
 
 case "$MODE" in
-  pull) vscode_pull; intellij_pull
+  pull) vscode_pull; zed_pull; intellij_pull
         echo; echo "Review with: git -C \"$REPO\" diff --stat" ;;
-  push) vscode_push; intellij_push ;;
+  push) vscode_push; zed_push; intellij_push ;;
   *)    echo "usage: $0 [pull|push]"; exit 1 ;;
 esac

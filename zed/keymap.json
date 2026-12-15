@@ -1,0 +1,151 @@
+// Zed keymap, ported from vscode/keybindings.json + the vim.* bindings in settings.json.
+// Lives at ~/.config/zed/keymap.json. Zed underlines any action name it doesn't know,
+// so if a future Zed renames something you'll see it straight away.
+[
+  // ── Vim: insert ───────────────────────────────────────────────────────
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "j k": "vim::NormalBefore" // vim.insertModeKeyBindings jk -> <Esc>
+    }
+  },
+
+  // ── Vim: normal (leader is ",") ───────────────────────────────────────
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      ", c a": "editor::ToggleCodeActions",
+      ", r m": "editor::ToggleCodeActions", // no separate "refactor" menu in Zed
+      ", r n": "editor::Rename",
+      ", s g": "pane::DeploySearch", // find in files
+      ", f": "file_finder::Toggle",
+      ", w": "workspace::Save",
+      ", W": "workspace::SaveAll",
+      ", q q": "pane::CloseActiveItem",
+      ", q a": ["workspace::SendKeystrokes", ": q a enter"],
+      ", v": "pane::SplitRight", // these two never fired in VS Code ("leader" lacked <>)
+      ", h": "pane::SplitDown",
+      "shift-q": "pane::CloseOtherItems", // :tabonly
+      "shift-h": "pane::ActivatePreviousItem", // :bprevious
+      "shift-l": "pane::ActivateNextItem", // :bnext
+      // unbind arrow keys
+      "up": null,
+      "down": null,
+      "left": null,
+      "right": null
+    }
+  },
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      ", r m": "editor::ToggleCodeActions"
+    }
+  },
+
+  // ── Editor ────────────────────────────────────────────────────────────
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-shift-7": "editor::ToggleComments", // was blockComment; Zed toggles line comments
+      "shift-alt-down": "editor::DuplicateLineDown",
+      "shift-alt-up": "editor::DuplicateLineUp",
+      "ctrl-shift-alt-down": "editor::AddSelectionBelow",
+      "ctrl-shift-alt-up": "editor::AddSelectionAbove",
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
+      "ctrl-right": "editor::MoveToEndOfLine",
+      "ctrl-left": "editor::MoveToBeginningOfLine",
+      "ctrl-shift-right": "editor::SelectToEndOfLine",
+      "ctrl-shift-left": "editor::SelectToBeginningOfLine",
+      "alt-right": "editor::MoveToNextWordEnd",
+      "alt-left": "editor::MoveToPreviousWordStart",
+      "ctrl-up": "editor::MovePageUp",
+      "ctrl-down": "editor::MovePageDown",
+      "ctrl-shift-up": "editor::SelectPageUp",
+      "ctrl-shift-down": "editor::SelectPageDown",
+      "ctrl-backspace": "editor::DeleteToBeginningOfLine",
+      "ctrl-delete": "editor::DeleteToEndOfLine",
+      "alt-backspace": "editor::DeleteToPreviousSubwordStart",
+      "alt-delete": "editor::DeleteToNextSubwordEnd",
+      "shift-alt-left": "editor::SelectToPreviousSubwordStart",
+      "shift-alt-right": "editor::SelectToNextSubwordEnd",
+      "ctrl-n": ["editor::SelectNext", { "replace_newest": false }], // was ctrl+d
+      "ctrl-j": "go_to_line::Toggle"
+    }
+  },
+  {
+    // Tab / Shift-Tab cycle the completion menu instead of accepting
+    "context": "Editor && showing_completions",
+    "bindings": {
+      "tab": "editor::ContextMenuNext",
+      "shift-tab": "editor::ContextMenuPrevious"
+    }
+  },
+  {
+    // Copilot: accept with Alt-M, keep Tab for indenting
+    "context": "Editor && edit_prediction",
+    "bindings": {
+      "alt-m": "editor::AcceptEditPrediction",
+      "tab": "editor::Tab"
+    }
+  },
+
+  // ── Panes, docks, terminal ────────────────────────────────────────────
+  {
+    "context": "Workspace",
+    "bindings": {
+      // Presentation mode toggle: full screen + centred + zoomed pane (docks hidden)
+      // + fonts at 150% (the task edits settings.json and restores it on the next press)
+      "ctrl-s": [
+        "action::Sequence",
+        [
+          "zed::ToggleFullScreen",
+          "workspace::ToggleCenteredLayout",
+          "workspace::ToggleZoom",
+          ["task::Spawn", { "task_name": "Toggle presentation mode" }]
+        ]
+      ],
+      "ctrl-;": "terminal_panel::Toggle",
+      "ctrl-escape": "workspace::ToggleLeftDock", // toggle sidebar
+      "ctrl-'": "workspace::ActivatePaneLeft",
+      "ctrl-\\": "workspace::ActivatePaneRight",
+      "ctrl-alt-h": ["workspace::MoveItemToPaneInDirection", { "direction": "left" }],
+      "ctrl-alt-l": ["workspace::MoveItemToPaneInDirection", { "direction": "right" }],
+      "ctrl-alt-k": ["workspace::MoveItemToPaneInDirection", { "direction": "up" }],
+      "ctrl-alt-j": ["workspace::MoveItemToPaneInDirection", { "direction": "down" }],
+      "ctrl-shift-alt-h": "vim::ResizePaneLeft",
+      "ctrl-shift-alt-left": "vim::ResizePaneLeft",
+      "ctrl-shift-alt-l": "vim::ResizePaneRight",
+      "ctrl-shift-alt-j": "vim::ResizePaneDown",
+      "ctrl-shift-alt-k": "vim::ResizePaneUp",
+      // Harpoon (harpoon.sh): per-project list stored in ~/.local/share/zed-harpoon
+      "alt-a": ["task::Spawn", { "task_name": "Harpoon: add file" }],
+      "alt-e": ["task::Spawn", { "task_name": "Harpoon: edit list" }],
+      "alt-1": ["task::Spawn", { "task_name": "Harpoon: go 1" }],
+      "alt-2": ["task::Spawn", { "task_name": "Harpoon: go 2" }],
+      "alt-3": ["task::Spawn", { "task_name": "Harpoon: go 3" }],
+      "alt-4": ["task::Spawn", { "task_name": "Harpoon: go 4" }],
+      "alt-5": ["task::Spawn", { "task_name": "Harpoon: go 5" }],
+      "alt-p": "tab_switcher::Toggle"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-shift-k": "terminal::Clear"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      // only while the project panel is focused and you're not typing a name
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "x": "project_panel::Cut",
+      "m": "project_panel::Cut", // Zed has no move action: m on the source, then p in the target folder
+      "y": "project_panel::Copy",
+      "p": "project_panel::Paste",
+      "d": "project_panel::Trash" // to the macOS Trash, after a confirm prompt
+    }
+  }
+]

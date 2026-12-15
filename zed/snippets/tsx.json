@@ -1,0 +1,19 @@
+{
+  "React Functional Component": {
+    "prefix": "rfc",
+    "body": [
+      "import React from 'react';",
+      "",
+      "const ${1:ComponentName} = () => {",
+      "  return (",
+      "    <div>",
+      "      <h1>${1:ComponentName}</h1>",
+      "    </div>",
+      "  );",
+      "};",
+      "",
+      "export { ${1:ComponentName} };"
+    ],
+    "description": "Create a React Functional Component"
+  }
+}

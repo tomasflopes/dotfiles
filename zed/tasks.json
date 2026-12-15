@@ -1,0 +1,100 @@
+// Global Zed tasks (~/.config/zed/tasks.json)
+[
+  {
+    "label": "Toggle presentation mode",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/presentation-toggle.sh\"",
+    "reveal": "never",
+    "hide": "always",
+    "allow_concurrent_runs": false,
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    // Live slide preview in its own window; reloads on save. Needs Node + Chrome/Edge/Firefox.
+    "label": "Marp: preview",
+    "command": "npx --yes @marp-team/marp-cli --preview --watch \"$ZED_FILE\"",
+    "reveal": "no_focus",
+    "hide": "never",
+    "allow_concurrent_runs": false
+  },
+  {
+    // Writes <file>.pdf next to the Markdown file
+    "label": "Marp: export PDF",
+    "command": "npx --yes @marp-team/marp-cli --pdf --allow-local-files \"$ZED_FILE\"",
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  // Harpoon (alt-a add, alt-1..5 jump, alt-e edit list); script: harpoon.sh
+  {
+    "label": "Harpoon: add file",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/harpoon.sh\" add \"$ZED_WORKTREE_ROOT\" \"$ZED_FILE\"",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    "label": "Harpoon: edit list",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/harpoon.sh\" edit \"$ZED_WORKTREE_ROOT\"",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    "label": "Harpoon: go 1",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/harpoon.sh\" go \"$ZED_WORKTREE_ROOT\" 1",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    "label": "Harpoon: go 2",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/harpoon.sh\" go \"$ZED_WORKTREE_ROOT\" 2",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    "label": "Harpoon: go 3",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/harpoon.sh\" go \"$ZED_WORKTREE_ROOT\" 3",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    "label": "Harpoon: go 4",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/harpoon.sh\" go \"$ZED_WORKTREE_ROOT\" 4",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    "label": "Harpoon: go 5",
+    "shell": { "program": "/bin/sh" }, // skip .zshrc (oh-my-zsh, nvm, jenv): much faster
+    "save": "none",
+    "command": "sh \"$HOME/.config/zed/harpoon.sh\" go \"$ZED_WORKTREE_ROOT\" 5",
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  }
+]
