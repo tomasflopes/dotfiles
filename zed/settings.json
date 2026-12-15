@@ -5,7 +5,7 @@
   // Built in, no extension needed: TypeScript/JS, ESLint, Prettier, Tailwind,
   // Python (basedpyright + ruff), JSON, YAML, Markdown preview, Emmet completions.
   "edit_predictions": {
-    "provider": "copilot",
+    "provider": "copilot"
   },
   "auto_install_extensions": {
     // Matches ~/Library/Application Support/Zed/extensions/installed (Dec 2026)
@@ -23,7 +23,7 @@
   "theme": {
     "mode": "dark",
     "dark": "GitHub Dark Tritanopia",
-    "light": "One Light",
+    "light": "One Light"
   },
   "icon_theme": "Symbols Icon Theme",
   "theme_overrides": {
@@ -39,17 +39,17 @@
         {
           "cursor": "#d85b1cbe",
           "selection": "#FF704240",
-          "background": "#FF7042",
-        },
-      ],
-    },
+          "background": "#FF7042"
+        }
+      ]
+    }
   },
   "buffer_font_family": "Fira Code",
-  "buffer_font_size": 13, // VS Code also had window.zoomLevel -1; drop to 13 if it feels big
+  "buffer_font_size": 12, // VS Code also had window.zoomLevel -1; drop to 13 if it feels big
   "buffer_font_weight": 400,
   "buffer_line_height": { "custom": 1.6 },
   "ui_font_family": "FiraCode Nerd Font Mono", // was apc.font.family
-  "ui_font_size": 13,
+  "ui_font_size": 12,
 
   // ── Editor ────────────────────────────────────────────────────────────
   "vim_mode": true,
@@ -84,14 +84,14 @@
     "**/.classpath",
     "**/.project",
     "**/.settings",
-    "**/.factorypath",
+    "**/.factorypath"
   ],
 
   // ── Vim ───────────────────────────────────────────────────────────────
   // Leader mappings and jk live in keymap.json.
   "vim": {
     "use_system_clipboard": "always", // vim.useSystemClipboard
-    "highlight_on_yank_duration": 200, // vim.highlightedyank
+    "highlight_on_yank_duration": 200 // vim.highlightedyank
   },
 
   // ── Terminal ──────────────────────────────────────────────────────────
@@ -99,7 +99,7 @@
     "font_family": "Fira Code",
     "font_size": 12,
     "shell": "system", // zsh on your Mac
-    "max_scroll_history_lines": 10000,
+    "max_scroll_history_lines": 10000
   },
 
   // ── AI (Copilot was only on for plaintext, markdown, java, c, asm) ────
@@ -109,15 +109,15 @@
   "languages": {
     "TypeScript": {
       "formatter": "prettier",
-      "code_actions_on_format": { "source.organizeImports": true },
+      "code_actions_on_format": { "source.organizeImports": true }
     },
     "TSX": {
       "formatter": "prettier",
-      "code_actions_on_format": { "source.organizeImports": true },
+      "code_actions_on_format": { "source.organizeImports": true }
     },
     "JavaScript": {
       "formatter": "prettier",
-      "code_actions_on_format": { "source.organizeImports": true },
+      "code_actions_on_format": { "source.organizeImports": true }
     },
     "JSON": { "formatter": "prettier" },
     "CSS": { "formatter": "prettier" },
@@ -125,19 +125,19 @@
     "Python": {
       // you used Black in VS Code; remove this block to use Zed's default (ruff)
       "formatter": {
-        "external": { "command": "black", "arguments": ["--quiet", "-"] },
-      },
+        "external": { "command": "black", "arguments": ["--quiet", "-"] }
+      }
     },
     "Markdown": { "show_edit_predictions": true },
     "Plain Text": { "show_edit_predictions": true },
-    "C": { "show_edit_predictions": true },
+    "C": { "show_edit_predictions": true }
   },
 
   "lsp": {
     "jdtls": {
       "settings": {
-        "lombok_support": true,
-      },
-    },
-  },
+        "lombok_support": true
+      }
+    }
+  }
 }
