@@ -274,7 +274,6 @@ compdef _unpark unpark
 
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
-export PATH="$PATH:/Users/lopest/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 
 export PATH="$HOME/.jenv/bin:$PATH"
 eval "$(jenv init -)"

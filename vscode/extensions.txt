@@ -16,6 +16,8 @@ marp-team.marp-vscode
 mechatroner.rainbow-csv
 miguelsolorio.symbols
 mikestead.dotenv
+ms-dotnettools.upgrade-agent
+ms-dotnettools.vscode-dotnet-runtime
 ms-python.black-formatter
 ms-python.debugpy
 ms-python.python

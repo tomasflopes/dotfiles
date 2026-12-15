@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sync VS Code + Zed + IntelliJ config between this repo and the live app folders (macOS).
+# Sync Zed + IntelliJ config between this repo and the live app folders (macOS).
+# VS Code was uninstalled (Dec 2026): vscode/ is kept as an archive and is no longer synced.
 #
 #   ./sync-editors.sh          # pull: live config  -> repo (default)
 #   ./sync-editors.sh push     # push: repo -> live config (new machine; quit the IDEs first)
@@ -124,8 +125,8 @@ intellij_push() {
 }
 
 case "$MODE" in
-  pull) vscode_pull; zed_pull; intellij_pull
+  pull) zed_pull; intellij_pull
         echo; echo "Review with: git -C \"$REPO\" diff --stat" ;;
-  push) vscode_push; zed_push; intellij_push ;;
+  push) zed_push; intellij_push ;;
   *)    echo "usage: $0 [pull|push]"; exit 1 ;;
 esac
