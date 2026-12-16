@@ -20,9 +20,9 @@ eu.theblob42.idea.whichkey
 hg4idea
 idea.plugin.protoeditor
 IdeaVIM
+Intellij_GitHub_Dark_Theme
 intellij.jupyter
 intellij.ktor
-Intellij_GitHub_Dark_Theme
 JavaScript
 JavaScriptDebugger
 NodeJS
