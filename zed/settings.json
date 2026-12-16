@@ -5,22 +5,22 @@
   // Built in, no extension needed: TypeScript/JS, ESLint, Prettier, Tailwind,
   // Python (basedpyright + ruff), JSON, YAML, Markdown preview, Emmet completions.
   "outline_panel": {
-    "dock": "left"
+    "dock": "left",
   },
   "collaboration_panel": {
-    "dock": "left"
+    "dock": "left",
   },
   "agent": {
     "dock": "right",
     "favorite_models": [],
-    "model_parameters": []
+    "model_parameters": [],
   },
   "git_panel": {
-    "dock": "left"
+    "dock": "left",
   },
   "cli_default_open_behavior": "new_window",
   "edit_predictions": {
-    "provider": "copilot"
+    "provider": "copilot",
   },
   "auto_install_extensions": {
     // Matches ~/Library/Application Support/Zed/extensions/installed (Dec 2026)
@@ -29,7 +29,7 @@
     "symbols": true, // icon theme
     "html": true, // emmet + html
     "java": true, // jdtls, Lombok, debug, run/test tasks
-    "markdown-oxide": true // markdown notes LSP (links, backlinks)
+    "markdown-oxide": true, // markdown notes LSP (links, backlinks)
   },
 
   // ── Look ──────────────────────────────────────────────────────────────
@@ -38,7 +38,7 @@
   "theme": {
     "mode": "dark",
     "dark": "GitHub Dark Tritanopia",
-    "light": "One Light"
+    "light": "One Light",
   },
   "icon_theme": "Symbols Icon Theme",
   "theme_overrides": {
@@ -54,10 +54,10 @@
         {
           "cursor": "#d85b1cbe",
           "selection": "#FF704240",
-          "background": "#FF7042"
-        }
-      ]
-    }
+          "background": "#FF7042",
+        },
+      ],
+    },
   },
   "buffer_font_family": "Fira Code",
   "buffer_font_size": 12, // VS Code also had window.zoomLevel -1; drop to 13 if it feels big
@@ -99,14 +99,14 @@
     "**/.classpath",
     "**/.project",
     "**/.settings",
-    "**/.factorypath"
+    "**/.factorypath",
   ],
 
   // ── Vim ───────────────────────────────────────────────────────────────
   // Leader mappings and jk live in keymap.json.
   "vim": {
     "use_system_clipboard": "always", // vim.useSystemClipboard
-    "highlight_on_yank_duration": 200 // vim.highlightedyank
+    "highlight_on_yank_duration": 200, // vim.highlightedyank
   },
 
   // ── Terminal ──────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@
     "font_family": "Fira Code",
     "font_size": 12,
     "shell": "system", // zsh on your Mac
-    "max_scroll_history_lines": 10000
+    "max_scroll_history_lines": 10000,
   },
 
   // ── AI (Copilot was only on for plaintext, markdown, java, c, asm) ────
@@ -124,15 +124,15 @@
   "languages": {
     "TypeScript": {
       "formatter": "prettier",
-      "code_actions_on_format": { "source.organizeImports": true }
+      "code_actions_on_format": { "source.organizeImports": true },
     },
     "TSX": {
       "formatter": "prettier",
-      "code_actions_on_format": { "source.organizeImports": true }
+      "code_actions_on_format": { "source.organizeImports": true },
     },
     "JavaScript": {
       "formatter": "prettier",
-      "code_actions_on_format": { "source.organizeImports": true }
+      "code_actions_on_format": { "source.organizeImports": true },
     },
     "JSON": { "formatter": "prettier" },
     "CSS": { "formatter": "prettier" },
@@ -140,19 +140,24 @@
     "Python": {
       // you used Black in VS Code; remove this block to use Zed's default (ruff)
       "formatter": {
-        "external": { "command": "black", "arguments": ["--quiet", "-"] }
-      }
+        "external": { "command": "black", "arguments": ["--quiet", "-"] },
+      },
     },
     "Markdown": { "show_edit_predictions": true },
     "Plain Text": { "show_edit_predictions": true },
-    "C": { "show_edit_predictions": true }
+    "C": { "show_edit_predictions": true },
   },
 
   "lsp": {
     "jdtls": {
       "settings": {
-        "lombok_support": true
-      }
-    }
-  }
+        "lombok_support": true,
+      },
+    },
+    "markdownlint": {
+      "settings": {
+        "MD013": false,
+      },
+    },
+  },
 }

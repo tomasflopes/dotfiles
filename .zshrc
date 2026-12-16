@@ -3,7 +3,7 @@ export ZSH="/Users/lopest/.oh-my-zsh"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 alias "edge"="microsoft-edge"
-alias "c."="code ."
+alias "c."="zed ."
 alias "nv"="nvim"
 alias "rr"="shutdown -r 0"
 alias "sd"="shutdown 0"

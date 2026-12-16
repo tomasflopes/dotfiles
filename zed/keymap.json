@@ -6,8 +6,8 @@
   {
     "context": "vim_mode == insert",
     "bindings": {
-      "j k": "vim::NormalBefore" // vim.insertModeKeyBindings jk -> <Esc>
-    }
+      "j k": "vim::NormalBefore", // vim.insertModeKeyBindings jk -> <Esc>
+    },
   },
 
   // ── Vim: normal (leader is ",") ───────────────────────────────────────
@@ -47,15 +47,15 @@
       "up": null,
       "down": null,
       "left": null,
-      "right": null
-    }
+      "right": null,
+    },
   },
   {
     "context": "vim_mode == visual && !menu",
     "bindings": {
       "shift-s": "vim::PushAddSurrounds", // S" surrounds the selection, same as nvim and IntelliJ
-      ", r m": "editor::ToggleCodeActions"
-    }
+      ", r m": "editor::ToggleCodeActions",
+    },
   },
 
   // ── Editor ────────────────────────────────────────────────────────────
@@ -85,24 +85,24 @@
       "alt-delete": "editor::DeleteToNextSubwordEnd",
       "shift-alt-left": "editor::SelectToPreviousSubwordStart",
       "shift-alt-right": "editor::SelectToNextSubwordEnd",
-      "ctrl-n": ["editor::SelectNext", { "replace_newest": false }] // was ctrl+d
-    }
+      "ctrl-n": ["editor::SelectNext", { "replace_newest": false }], // was ctrl+d
+    },
   },
   {
     // Tab / Shift-Tab cycle the completion menu instead of accepting
     "context": "Editor && showing_completions",
     "bindings": {
       "tab": "editor::ContextMenuNext",
-      "shift-tab": "editor::ContextMenuPrevious"
-    }
+      "shift-tab": "editor::ContextMenuPrevious",
+    },
   },
   {
     // Copilot: accept with Alt-M, keep Tab for indenting
     "context": "Editor && edit_prediction",
     "bindings": {
       "alt-m": "editor::AcceptEditPrediction",
-      "tab": "editor::Tab"
-    }
+      "tab": "editor::Tab",
+    },
   },
 
   // ── Panes, docks, terminal ────────────────────────────────────────────
@@ -117,17 +117,29 @@
           "zed::ToggleFullScreen",
           "workspace::ToggleCenteredLayout",
           "workspace::ToggleZoom",
-          ["task::Spawn", { "task_name": "Toggle presentation mode" }]
-        ]
+          ["task::Spawn", { "task_name": "Toggle presentation mode" }],
+        ],
       ],
       "ctrl-;": "terminal_panel::Toggle",
       "ctrl-escape": "workspace::ToggleLeftDock", // toggle sidebar
       "ctrl-'": "workspace::ActivatePaneLeft",
       "ctrl-\\": "terminal_panel::Toggle", // same as nvim and IntelliJ
-      "ctrl-alt-h": ["workspace::MoveItemToPaneInDirection", { "direction": "left" }],
-      "ctrl-alt-l": ["workspace::MoveItemToPaneInDirection", { "direction": "right" }],
-      "ctrl-alt-k": ["workspace::MoveItemToPaneInDirection", { "direction": "up" }],
-      "ctrl-alt-j": ["workspace::MoveItemToPaneInDirection", { "direction": "down" }],
+      "ctrl-alt-h": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "left" },
+      ],
+      "ctrl-alt-l": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "right" },
+      ],
+      "ctrl-alt-k": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "up" },
+      ],
+      "ctrl-alt-j": [
+        "workspace::MoveItemToPaneInDirection",
+        { "direction": "down" },
+      ],
       "ctrl-shift-alt-h": "vim::ResizePaneLeft",
       "ctrl-shift-alt-left": "vim::ResizePaneLeft",
       "ctrl-shift-alt-l": "vim::ResizePaneRight",
@@ -141,14 +153,14 @@
       "alt-3": ["task::Spawn", { "task_name": "Harpoon: go 3" }],
       "alt-4": ["task::Spawn", { "task_name": "Harpoon: go 4" }],
       "alt-5": ["task::Spawn", { "task_name": "Harpoon: go 5" }],
-      "alt-p": "tab_switcher::Toggle"
-    }
+      "alt-p": "tab_switcher::Toggle",
+    },
   },
   {
     "context": "Terminal",
     "bindings": {
-      "ctrl-shift-k": "terminal::Clear"
-    }
+      "ctrl-shift-k": "terminal::Clear",
+    },
   },
   {
     "context": "ProjectPanel && not_editing",
@@ -158,10 +170,13 @@
       "a": "project_panel::NewFile",
       "shift-a": "project_panel::NewDirectory",
       "x": "project_panel::Cut",
-      "m": "project_panel::Cut", // Zed has no move action: m on the source, then p in the target folder
       "y": "project_panel::Copy",
       "p": "project_panel::Paste",
-      "d": "project_panel::Trash" // to the macOS Trash, after a confirm prompt
-    }
-  }
+      "d": "project_panel::Trash", // to the macOS Trash, after a confirm prompt
+      "c": "project_panel::CollapseAllEntries",
+      "space": "project_panel::Open",
+      "s": "project_panel::OpenSplitVertical",
+      "h": "project_panel::OpenSplitHorizontal",
+    },
+  },
 ]
