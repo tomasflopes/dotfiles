@@ -171,6 +171,7 @@
       "shift-a": "project_panel::NewDirectory",
       "x": "project_panel::Cut",
       "y": "project_panel::Copy",
+      "r": "project_panel::Rename",
       "p": "project_panel::Paste",
       "d": "project_panel::Trash", // to the macOS Trash, after a confirm prompt
       "c": "project_panel::CollapseAllEntries",
