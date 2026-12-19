@@ -86,6 +86,7 @@
       "shift-alt-left": "editor::SelectToPreviousSubwordStart",
       "shift-alt-right": "editor::SelectToNextSubwordEnd",
       "ctrl-n": ["editor::SelectNext", { "replace_newest": false }], // was ctrl+d
+      "ctrl-u": "editor::UndoSelection",
     },
   },
   {
